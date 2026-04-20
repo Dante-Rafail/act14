@@ -1,0 +1,73 @@
+﻿@page "/lista-tareas"
+@rendermode InteractiveServer
+
+
+<h3>ListaTareas</h3>
+
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2 class="mb-4">Administrador de Actividades</h2>
+
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Nueva actividad..."
+               @bind="nuevaActividad" @onkeyup="HandleKeyUp" />
+        <button class="btn btn-success" type="button" @onclick="AgregarActividad">
+            <span class="oi oi-plus"></span> Agregar
+        </button>
+    </div>
+
+    <hr />
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            Actividades por realizar (@actividades.Count)
+        </div>
+        <ul class="list-group list-group-flush">
+            @if (actividades.Count == 0)
+            {
+                <li class="list-group-item text-center text-muted">No hay actividades pendientes.</li>
+            }
+            else
+            {
+                @foreach (var actividad in actividades)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        @actividad
+                        <button class="btn btn-outline-danger btn-sm" @onclick="() => EliminarActividad(actividad)">
+                            <span class="oi oi-trash"></span> Eliminar
+                        </button>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>
+
+@code {
+   
+    private List<string> actividades = new List<string>();
+    private string nuevaActividad = string.Empty;
+
+    private void AgregarActividad()
+    {
+      
+        if (!string.IsNullOrWhiteSpace(nuevaActividad))
+        {
+            actividades.Add(nuevaActividad.Trim());
+            nuevaActividad = string.Empty;
+        }
+    }
+
+    private void EliminarActividad(string actividadAEliminar)
+    {
+        actividades.Remove(actividadAEliminar);
+    }
+
+    private void HandleKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AgregarActividad();
+        }
+    }
+}
